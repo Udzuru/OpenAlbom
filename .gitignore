@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env
+album.db
+album.db.old
+static/uploads/*
+!static/uploads/.gitkeep

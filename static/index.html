@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Парные Альбомы</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.0/fabric.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+  <div id="auth-screen" class="screen">
+    <div class="card">
+      <h1>📸 Парный Альбом</h1>
+      <p class="subtitle">Совместные фото-альбомы с друзьями</p>
+      <div class="tabs">
+        <button class="tab active" data-tab="login">Вход</button>
+        <button class="tab" data-tab="register">Регистрация</button>
+      </div>
+      <div id="login-form" class="form-block">
+        <input type="text" id="login-username" placeholder="Никнейм" autocomplete="username" />
+        <input type="password" id="login-password" placeholder="Пароль" autocomplete="current-password" />
+        <button id="login-btn" class="btn primary">Войти</button>
+      </div>
+      <div id="register-form" class="form-block hidden">
+        <input type="text" id="register-username" placeholder="Никнейм (3-20, a-z 0-9 _)" autocomplete="username" />
+        <input type="password" id="register-password" placeholder="Пароль (мин. 6)" autocomplete="new-password" />
+        <input type="password" id="register-password2" placeholder="Повторите пароль" autocomplete="new-password" />
+        <button id="register-btn" class="btn primary">Создать аккаунт</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="dashboard-screen" class="screen hidden">
+    <header class="topbar">
+      <strong>📸 Мои альбомы</strong>
+      <div class="top-actions">
+        <span class="user-tag" id="user-display" title="Нажмите, чтобы скопировать свой ID"></span>
+        <button id="logout-btn" class="icon-btn" title="Выйти">🚪</button>
+      </div>
+    </header>
+    <div class="dashboard-body">
+      <div class="create-block">
+        <input type="text" id="new-album-title" placeholder="Название нового альбома" maxlength="100" />
+        <button id="create-album-btn" class="btn primary">+ Создать</button>
+      </div>
+      <div id="albums-grid" class="albums-grid"></div>
+      <div id="albums-empty" class="empty-state hidden">Пока нет альбомов. Создайте первый!</div>
+    </div>
+  </div>
+
+  <div id="editor-screen" class="screen hidden">
+    <header class="topbar">
+      <div class="album-info">
+        <button id="back-btn" class="icon-btn" title="К альбомам">←</button>
+        <strong id="display-title">Альбом</strong>
+      </div>
+      <div class="top-actions">
+        <button id="members-btn" class="icon-btn" title="Участники">👥</button>
+        <button id="sync-btn" class="icon-btn" title="Обновить">🔄</button>
+        <button id="save-btn" class="btn small primary" title="Сохранить">💾</button>
+      </div>
+    </header>
+    <div class="page-bar">
+      <button id="prev-page" class="btn tiny">◀</button>
+      <span id="page-indicator">Страница 1 / 1</span>
+      <button id="next-page" class="btn tiny">▶</button>
+      <button id="add-page" class="btn tiny secondary">+ Лист</button>
+    </div>
+    <main class="canvas-wrapper">
+      <canvas id="album-canvas"></canvas>
+    </main>
+    <div id="sticker-drawer" class="sticker-drawer hidden">
+      <span>❤️</span><span>✨</span><span>🌸</span><span>🦋</span><span>🧸</span>
+      <span>🎀</span><span>🍓</span><span>🌙</span><span>🔥</span><span>😂</span>
+      <span>🥂</span><span>📸</span><span>💌</span><span>🌈</span><span>⭐</span>
+    </div>
+    <footer class="toolbar">
+      <label class="tool-btn">🖼️<span>Фото</span>
+        <input type="file" id="photo-upload" accept="image/*" hidden />
+      </label>
+      <button id="add-text-btn" class="tool-btn">🔤<span>Текст</span></button>
+      <button id="toggle-stickers-btn" class="tool-btn">😍<span>Стикер</span></button>
+      <button id="delete-obj-btn" class="tool-btn danger">🗑️<span>Удалить</span></button>
+      <button id="export-pdf-btn" class="tool-btn accent">📄<span>В PDF</span></button>
+    </footer>
+  </div>
+
+  <div id="invite-modal" class="modal hidden">
+    <div class="modal-card">
+      <h2>👥 Участники</h2>
+      <div id="members-list"></div>
+      <div class="invite-row">
+        <input type="text" id="invite-input" placeholder="Никнейм или ID друга" />
+        <button id="invite-btn" class="btn primary">Пригласить</button>
+      </div>
+      <p class="hint">Друг должен быть зарегистрирован. Он увидит альбом в своём списке.</p>
+      <button id="close-invite" class="btn secondary">Закрыть</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/editor.js"></script>
+</body>
+</html>
